@@ -1,0 +1,25 @@
+# env / secrets
+.env
+*.env.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# node / next.js
+node_modules/
+.next/
+out/
+frontend/.env.local
+
+# misc
+.DS_Store
+*.log
+.claude/
+
+# unrelated content that landed in this directory — not part of this project
+autoimmune-education/
+"import { run } from 'npm';.py"
