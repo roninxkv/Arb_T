@@ -22,4 +22,4 @@ frontend/.env.local
 
 # unrelated content that landed in this directory — not part of this project
 autoimmune-education/
-"import { run } from 'npm';.py"
+import { run } from 'npm';.py
