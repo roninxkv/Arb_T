@@ -13,7 +13,7 @@ nothing to compute Greeks from — reported as unavailable, not guessed.
 from __future__ import annotations
 
 from dataclasses import asdict
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import pandas as pd
 from sqlalchemy.orm import Session
@@ -69,8 +69,12 @@ def reconstruct_equity_curve(
     if not fills:
         return pd.Series(dtype=float)
 
+    # filled_at is stored in UTC (see paper_broker._execute_fill); the end
+    # boundary must use the same clock, or "today" in a timezone behind UTC
+    # can land before a fill that already happened (e.g. evening in US
+    # timezones), inverting the range and silently producing zero points.
     start = fills[0].filled_at.date()
-    end = date.today()
+    end = datetime.now(timezone.utc).date()
     symbols = sorted({f.symbol for f in fills})
 
     price_series: dict[str, pd.Series] = {}
